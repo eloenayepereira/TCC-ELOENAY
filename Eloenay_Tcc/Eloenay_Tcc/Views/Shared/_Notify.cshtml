@@ -1,0 +1,18 @@
+﻿<script>
+    @if (TempData["Success"] != null)
+    {
+        @:Lobibox.notify('success', { position: 'top right', sound: '../../sounds/sound2', delay: 3000, msg: '@TempData["Success"]', title: 'Sucesso', icon: 'smile icon' });
+    }
+    else if (TempData["Error"] != null)
+    {
+        @:Lobibox.notify('error', { position: 'top right', sound: '../../sounds/sound4', delay: 3000, msg: '@Html.Raw(TempData["Error"])', title: 'Erro', icon: 'frown icon' });
+    }
+    else if (TempData["Alert"] != null)
+    {
+        @:Lobibox.notify('warning', { position: 'top right', sound: '../../sounds/sound5', delay: 3000, msg: '@TempData["Alert"]', title: 'Alerta', icon: 'warning icon' });
+    }
+    else if (TempData["Information"] != null)
+    {
+        @:Lobibox.notify('info', { position: 'top right', sound: '../../sounds/sound6', delay: 3000, msg: '@TempData["Information"]', title: 'Informação', icon: 'info circle icon' });
+    }
+</script>

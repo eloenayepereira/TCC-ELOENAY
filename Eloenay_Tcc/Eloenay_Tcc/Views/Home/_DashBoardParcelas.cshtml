@@ -1,0 +1,85 @@
+﻿<h3>Informações de parcelas dos lotes vendidos e quitados</h3>
+<br />
+<div class="row">
+    <div class="four column stackable ui grid">
+        <div class="column">
+            <div class="ui center aligned segment total-parcela">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeTodasAsParcelas
+                    </div>
+                    <div class="label">
+                        Total de Parcelas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorTotalDeParcelas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment parcela-paga">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeParcelasPagas
+                    </div>
+                    <div class="label">
+                        Parcelas Pagas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorDasParcelasPagas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment parcela-pendente">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeParcelasPendentes
+                    </div>
+                    <div class="label">
+                        Parcelas Pendentes
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorDasParcelasPendentes R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment parcela-atrasada">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeParcelasAtrasadas
+                    </div>
+                    <div class="label">
+                        Parcelas Atrasadas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorDasParcelasAtrasadas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<div class="row">
+    <div class="ui form" data-url="@Url.Action("ObterParcelaPorPeriodo","Home", new { })">
+        <div class="two fields">
+            <div class="ui field ">
+                <label for="Meses">Buscar parcelas por mês</label>
+                <input type="text" placeholder="Selecione o mês" class="calendarioMes">
+                <input type="hidden" id="Mes" value="@DateTime.Now.Month" />
+            </div>
+            <div class="ui field">
+                <label for="Ano">Buscar parcelas por ano</label>
+                <input type="text" placeholder="Selecione o ano" class="calendarioAno">
+                <input type="hidden" id="Ano" value="@DateTime.Now.Year" />
+            </div>
+        </div>
+    </div>
+    @Html.Partial("_TabelaInformacoesParcelas")
+</div>
+

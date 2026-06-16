@@ -1,0 +1,66 @@
+﻿<h3>Informações de parcelas das vendas canceladas</h3>
+<br />
+<div class="row">
+    <div class="four column stackable ui grid">
+        <div class="column">
+            <div class="ui center aligned segment parcela-atrasada">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.QntVendaCancelada
+                    </div>
+                    <div class="label">
+                        Vendas Canceladas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ValorTotalDosLotesDasVendasCanceladas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment total-parcela">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeTodasAsParcelasEmVendasCanceladas
+                    </div>
+                    <div class="label">
+                        Total de Parcelas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorTotalDeParcelasEmVendasCanceladas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment parcela-paga">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        @ViewBag.ContagemDeParcelasPagasEmVendasCanceladas
+                    </div>
+                    <div class="label">
+                        Parcelas Pagas
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.ObterValorDasParcelasPagasEmVendasCanceladas R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="ui center aligned segment parcela-pendente">
+                <div class="ui mini statistic">
+                    <div class="value">
+                        <i class="money bill alternate outline icon"></i>
+                    </div>
+                    <div class="label">
+                        Valor Total Restituido
+                    </div>
+                    <div class="value">
+                        <b class="valor-tipo-parcelas">@ViewBag.TotalDeValorRestituido R$</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

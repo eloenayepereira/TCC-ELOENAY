@@ -1,0 +1,47 @@
+﻿@model Eloenay_Tcc.ViewModels.LoginVm
+
+@{
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+@{
+    ViewBag.Title = "Login";
+}
+
+@section styles{
+    @Styles.Render("~/Content/login-css")
+}
+
+<div class="sgvl-divtitulologin">
+    <span class="sgvl-titulologin">SGVL - LOTEAMENTOS</span>
+    <span class="sgvl-subtitulologin">Sistema de Gerênciamento de Venda de Lotes</span>
+</div>
+
+@using (Html.BeginForm("Entrar", "Login", new { area = "" }, FormMethod.Post, new { @class = "sgvl-loginform validate-form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.UrlRetorno)
+
+    <span class="sgvl-loginformtitle sgvl-pb34">
+        Login
+    </span>
+
+    <div class="sgvl-winput sgvl-rwinput1 sgvl-validateinput sgvl-mb20">
+        <input id="Login" class="sgvl-input" type="text" name="Login" placeholder="Usuário">
+        <span class="sgvl-focusinput"></span>
+    </div>
+    <div class="sgvl-winput sgvl-rwinput2 sgvl-validateinput sgvl-mb20">
+        <input class="sgvl-input" id="Senha" type="password" name="Senha" placeholder="Senha">
+        <span class="sgvl-focusinput"></span>
+    </div>
+
+    <div class="sgvl-container-login-form-btn">
+        <button class="sgvl-login-form-btn" type="submit">
+            Entrar
+        </button>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/login-js")
+}

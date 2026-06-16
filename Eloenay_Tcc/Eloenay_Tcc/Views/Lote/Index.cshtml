@@ -1,0 +1,24 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+@section styles{
+    @Styles.Render("~/Content/site-css")
+}
+
+<header class="sgvl-header">
+    <h1 class="ui header">
+        <span class="content sgvl-text-uppercase">Lote</span>
+    </h1>
+</header>
+
+<article class="ui basic segment sgvl-article">
+
+    @Html.Partial("_TabelaLoteInicial")
+    <div id="tabelaLote" data-url="@Url.Action("PreencherTabela","Lote")"></div>
+
+</article>
+
+@section scripts {
+    @Scripts.Render("~/bundles/preencher-drop-js")
+    @Scripts.Render("~/bundles/lote-js")
+}

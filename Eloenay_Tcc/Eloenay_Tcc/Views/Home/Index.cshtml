@@ -1,0 +1,55 @@
+﻿@using PagedList.Mvc;
+@model PagedList.PagedList<Eloenay_Tcc.Models.Loteamento>
+
+@{
+    ViewBag.Title = "SGVL-Loteamento";
+}
+@section styles{
+    @Styles.Render("~/Content/paged-list-css")
+    @Styles.Render("~/Content/site-css")
+}
+
+<header class="sgvl-header">
+    @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "ui form" }))
+    {
+        <div class="ui medium input action">
+            <input class="" id="busca" type="text" placeholder="Buscar Loteamento..." name="busca" value="@ViewBag.Busca">
+            <button class="ui button busca" type="submit"><i class="search icon"></i></button>
+        </div>
+    }
+</header>
+
+<article class="ui basic segment sgvl-article">
+    <table class="ui very basic table sgvl-datatable">
+        @if (Model.Any(x => x.LoteamentoId != null))
+        {
+            <thead>
+                <tr>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loteamento in Model)
+                {
+                    <tr>
+                        <td>
+                            <a class="ui button linkedin  fluid massive" href="@Url.Action("Detalhes","Home", new { loteamentoId = loteamento.LoteamentoId})">
+                                <b style="font-size:30px">LOTEAMENTO - @loteamento.Nome</b>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        }
+        else
+        {
+            <tr>
+                <td>
+                    <h3 style="text-align:center">Nenhum registro encontrado</h3>
+                </td>
+            </tr>
+        }
+    </table><br />
+
+    <div id="paginacao">@Html.PagedListPager(Model, pagina => Url.Action("Index", new { pagina, busca = ViewBag.Busca }))</div>
+</article>

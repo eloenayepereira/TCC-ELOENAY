@@ -1,0 +1,73 @@
+﻿@model Eloenay_Tcc.Models.Loteamento
+
+@if (Model != null)
+{
+    <div class="row">
+        <div class="four column stackable ui grid">
+            <div class="column">
+                <div class="ui center aligned segment">
+                    <div class="ui tiny blue statistic">
+                        <div class="value">
+                            @ViewBag.QuantidadesDeLotes
+                            <i class="globe icon"></i>
+                        </div>
+                        <div class="label">
+                            Total de Lotes
+                        </div>
+                        <div class="value">
+                            <b class="valor-tipo-parcelas">@ViewBag.ValorTotalDosLotes R$</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="ui center aligned segment">
+                    <div class="ui tiny green statistic">
+                        <div class="value">
+                            @Model.QuantidadesDeLotesVendidos(Model.LoteamentoId)
+                            <i class="icon smile outline"></i>
+                        </div>
+                        <div class="label">
+                            Lotes Vendidos
+                        </div>
+                        <div class="value">
+                            <b class="valor-tipo-parcelas">@ViewBag.ValorTotalDosLotesEmVendasRealizadas R$</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="ui center aligned segment">
+                    <div class="ui tiny brown statistic">
+                        <div class="value">
+                            @Model.QuantidadesDeLotesDisponiveis(Model.LoteamentoId)
+                            <i class="icon meh"></i>
+                        </div>
+                        <div class="label">
+                            Lotes Disponíveis
+                        </div>
+                        <div class="value">
+                            <b class="valor-tipo-parcelas">@ViewBag.ValorTotalDosLotesDisponiveis R$</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column">
+                <div class="ui center aligned segment">
+                    <div class="ui tiny yellow statistic">
+                        <div class="value">
+                            @ViewBag.QntVendaFinalizada
+                            <i class="icon smile outline"></i>
+                        </div>
+                        <div class="label">
+                            Lotes Quitados
+                        </div>
+                        <div class="value">
+                            <b class="valor-tipo-parcelas">@ViewBag.ValorTotalDosLotesEmVendasFinalizadas R$</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,69 @@
+﻿@model Eloenay_Tcc.Models.Loteamento
+@{
+    ViewBag.Title = "Detalhes";
+}
+
+@section styles{
+    @Styles.Render("~/Content/site-css")
+}
+
+<header class="sgvl-header">
+    <h1 class="ui header">
+        <span class="content sgvl-text-uppercase">Detalhes</span>
+    </h1>
+</header>
+
+<article class="ui basic segment sgvl-article">
+    <div class="ui stackable column grid divided sgvl-grid-details">
+        <div class="two column row">
+            <div class="ten wide column">
+                <h4 class="ui header">Nome Loteamento</h4>
+                @Model.Nome
+            </div>
+            <div class="six wide column">
+                <h4 class="ui header">@Html.DisplayNameFor(model => model.Matricula)</h4>
+                @Model.Matricula
+            </div>
+        </div>
+        <div class="two column row">
+            <div class="six wide column">
+                <h4 class="ui header">Metros Quadrado</h4>
+                @Model.MetrosQuadrados
+            </div>
+            <div class="ten wide column">
+                <h4 class="ui header">Proprietário</h4>
+                @Model.Proprietario.Nome
+            </div>
+        </div>
+        <div class="three column row">
+            <div class="seven wide column">
+                <h4 class="ui header">Endereço</h4>
+                @Model.Endereco
+            </div>
+            <div class="two wide column">
+                <h4 class="ui header">Número</h4>
+                @Model.Numero
+            </div>
+            <div class="seven wide column">
+                <h4 class="ui header">@Html.DisplayNameFor(model => model.Bairro)</h4>
+                @Model.Bairro
+            </div>
+        </div>
+        <div class="three column row">
+            <div class="column">
+                <h4 class="ui header">@Html.DisplayNameFor(model => model.Cep)</h4>
+                @Model.Cep
+            </div>
+            <div class="column">
+                <h4 class="ui header">@Html.DisplayNameFor(model => model.Cidade)</h4>
+                @Model.Cidade
+            </div>
+            <div class="column">
+                <h4 class="ui header">@Html.DisplayNameFor(model => model.Estado)</h4>
+                @Model.Estado
+            </div>
+        </div>
+
+        <a class="ui large button left floated sgvl-text-uppercase retornar" href="@Url.Action("Index", "Loteamento", new { })">Retornar</a>
+    </div>
+</article>

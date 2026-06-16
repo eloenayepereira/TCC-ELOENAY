@@ -1,0 +1,117 @@
+﻿@using PagedList.Mvc;
+@model PagedList.PagedList<Eloenay_Tcc.Models.Venda>
+
+@{
+    ViewBag.Title = "Index";
+}
+@section styles{
+    @Styles.Render("~/Content/paged-list-css")
+    @Styles.Render("~/Content/site-css")
+}
+
+<header class="sgvl-header">
+    <h1 class="ui header">
+        <span class="content sgvl-text-uppercase">Vendas Realizadas/Finalizadas</span>
+    </h1>
+</header>
+
+<article class="ui basic segment sgvl-article">
+    @using (Html.BeginForm("Index", "Venda", FormMethod.Get, new { @class = "ui form" }))
+    {
+        <a class="ui medium button right floated blue sgvl-text-uppercase" id="btnAdicionar" href="@Url.Action("Adicionar", "Venda", new {})" data-loading="btn" title="Adicionar">Adicionar</a>
+
+        <a class="ui medium button right floated sgvl-text-uppercase" id="btnAdicionar" href="@Url.Action("VendasCanceladas", "Venda", new { })" data-loading="btn">Vendas Canceladas</a>
+
+        <div class="ui medium input action">
+            <input id="busca" type="text" placeholder="Buscar vendas por cliente..." name="buscaFinalizada" value="@ViewBag.BuscaFinalizada">
+            <button class="ui button busca" type="submit"><i class="search icon"></i></button>
+        </div>
+    }
+    <br />
+    <br />
+    <div>
+        <table class="ui very basic table sgvl-datatable">
+            @if (Model.Any(x => x.VendaId != null && x.StatusDaVenda == true))
+            {
+                <thead>
+                    <tr>
+                        <th class="eight wide"></th>
+                        <th class="three wide"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var venda in Model)
+                    {
+                        <tr>
+                            @if (venda.StatusDaVenda == true && venda.Parcelas.Count() == venda.Parcelas.Count(s => s.StatusDaParcela == true))
+                            {
+                                <td>
+                                    @Html.HiddenFor(modelItem => venda.VendaId)
+                                    <b>Cliente: </b>
+                                    @Html.DisplayFor(modelItem => venda.Cliente.Nome)
+                                    <br />
+                                    <b>Cpf: </b>
+                                    @Html.DisplayFor(modelItem => venda.Cliente.Cpf)
+                                    <br />
+                                    <b>Loteamento/Quadra/Lote: </b>
+                                    @Html.DisplayFor(modelItem => venda.Lote.Quadra.Loteamento.Nome) -
+                                    @Html.DisplayFor(modelItem => venda.Lote.Quadra.IdentificacaoDaQuadra) -
+                                    @Html.DisplayFor(modelItem => venda.Lote.IdentificacaoDoLote)
+                                    <br />
+                                    <b>Status: </b>
+                                    <b style="color:#b1d324">Finalizada</b>
+                                </td>
+                                <td>
+                                    <a class="ui mini button detalhes" id="btnDetalhes" href="@Url.Action("Detalhes", "Venda", new { id = venda.VendaId })" data-loading="btn" title="Detalhes"><i class="sgvl-icon list icon"></i></a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    @Html.HiddenFor(modelItem => venda.VendaId)
+                                    <b>Cliente: </b>
+                                    @Html.DisplayFor(modelItem => venda.Cliente.Nome)
+                                    <br />
+                                    <b>Cpf: </b>
+                                    @Html.DisplayFor(modelItem => venda.Cliente.Cpf)
+                                    <br />
+                                    <b>Loteamento/Quadra/Lote: </b>
+                                    @Html.DisplayFor(modelItem => venda.Lote.Quadra.Loteamento.Nome) -
+                                    @Html.DisplayFor(modelItem => venda.Lote.Quadra.IdentificacaoDaQuadra) -
+                                    @Html.DisplayFor(modelItem => venda.Lote.IdentificacaoDoLote)
+                                    <br />
+                                    <b>Status: </b>
+                                    <b style="color:green">Realizada</b>
+                                </td>
+                                <td>
+                                    <a class="ui mini button detalhes" id="btnDetalhes" href="@Url.Action("Detalhes", "Venda", new { id = venda.VendaId })" data-loading="btn" title="Detalhes"><i class="sgvl-icon list icon"></i></a>
+                                    <a class="ui mini button btnCancelarVenda" data-busca="@Url.Action("BuscarVendaParaCancelar", "Venda", new { id = venda.VendaId})" data-tooltip="Cancelar"><i class="ban icon sgvl-icon"></i></a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            }
+            else
+            {
+                <tr>
+                    <td>
+                        <h3 style="text-align:center">Nenhum registro encontrado</h3>
+                    </td>
+                </tr>
+            }
+        </table>
+        <br />
+
+        <div id="paginacao">@Html.PagedListPager(Model, pagina => Url.Action("Index", new { pagina, buscaFinalizada = ViewBag.BuscaFinalizada }))</div>
+    </div>
+
+    <div class="ui tiny modal modalCancelarVenda"></div>
+</article>
+
+@section scripts {
+    @Scripts.Render("~/bundles/imprimir-contrato-venda-cancelada-js")
+    @Scripts.Render("~/bundles/pdfmake-js")
+    @Scripts.Render("~/bundles/mask-js")
+    @Scripts.Render("~/bundles/venda-js")
+}

@@ -1,0 +1,52 @@
+﻿@model Eloenay_Tcc.Models.Venda
+
+<div class="ui modal add-lote">
+    <div class="header">
+        Buscar Lote
+    </div>
+    <div class="content">
+        <div class="ui form lote" data-url="@Url.Action("ObterLoteDaHomeParaVenda", "Venda")">
+            <div class="three fields" data-pd="lt">
+                <div class="field">
+                    <div class="ui action" data-pd-lt="loteamento">
+                        @Html.Label("Loteamento")
+                        @Html.DropDownListFor(model => model.Lote.Quadra.Loteamento.LoteamentoId, Enumerable.Empty<SelectListItem>(), "", new
+               {
+                   @class = "fluid",
+                   data_pd_url = Url.Action("ObterLoteamento", "Venda", new { }),
+                   data_pd_selected = Model?.Lote.Quadra.Loteamento.Nome
+               })
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="ui action" data-pd-lt="quadra">
+                        @Html.Label("Quadra")
+                        @Html.DropDownListFor(model => model.Lote.Quadra.QuadraId, Enumerable.Empty<SelectListItem>(), "", new
+               {
+                   @class = "fluid disabled",
+                   data_pd_url = Url.Action("ObterQuadraPorLoteamento", "Venda", new { }),
+                   data_pd_selected = Model?.Lote.Quadra.IdentificacaoDaQuadra
+               })
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="ui action" data-pd-lt="lote">
+                        @Html.Label("Lote")
+                        @Html.DropDownListFor(model => model.Lote.LoteId, Enumerable.Empty<SelectListItem>(), "", new
+               {
+                   @class = "fluid disabled selection ui dropdown",
+                   data_pd_url = Url.Action("ObterLotePorQuadra", "Venda", new { }),
+                   data_pd_selected = Model?.Lote.IdentificacaoDoLote
+               })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <div class="ui large right button" id="fechaModalLote">
+            CONFIRMAR
+        </div>
+    </div>
+</div>

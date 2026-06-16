@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - SGVL-Loteamentos</title>
+    @RenderSection("styles", required: false)
+    @Scripts.Render("~/bundles/modernizr-js")
+
+</head>
+<body>
+    <main class="sgvl-main">
+        <div class="sgvl-container">
+            @RenderBody()
+        </div>
+    </main>
+    @Scripts.Render("~/bundles/basic-js")
+    @RenderSection("scripts", required: false)
+    @Html.Partial("_Notify")
+</body>
+</html>

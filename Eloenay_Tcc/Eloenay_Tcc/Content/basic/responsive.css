@@ -1,0 +1,164 @@
+﻿@media only screen and (max-width: 700px) {
+
+    .sgvl-top-header .sgvl-top-menu img,
+    .sgvl-home-block .grid .six.wide {
+        display: none;
+    }
+
+    .sgvl-navigation-left {
+        left: -300px;
+        height: calc(100% + 45px);
+        position: absolute;
+        z-index: 10;
+    }
+
+        .sgvl-navigation-left > .ui.buttons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+
+            .sgvl-navigation-left > .ui.buttons > .ui.button:first-child {
+                text-align: left;
+            }
+
+            .sgvl-navigation-left > .ui.buttons > .ui.icon.button:last-child {
+                display: inline-block;
+            }
+
+        .sgvl-navigation-left > .ui.vertical.menu {
+            height: calc(100% - 92px) !important;
+            top: 47px !important;
+        }
+
+    .sgvl-main {
+        padding-top: 89px;
+    }
+
+        .sgvl-main > .sgvl-container {
+            padding: 0 1px 0 1px;
+        }
+
+            .sgvl-main > .sgvl-container > .sgvl-header {
+                margin-top: -45px;
+            }
+
+            .sgvl-main > .sgvl-container > .sgvl-article {
+                margin: -15px 1px 0 1px !important;
+            }
+
+            .sgvl-main > .sgvl-container > .sgvl-navigation-right {
+                width: 100%;
+                height: 50px;
+                position: fixed;
+                padding: 0 !important;
+                top: 47px;
+            }
+
+                .sgvl-main > .sgvl-container > .sgvl-navigation-right > .ui.menu {
+                    display: none;
+                }
+
+                .sgvl-main > .sgvl-container > .sgvl-navigation-right {
+                    display: block;
+                }
+
+    .sgvl-info .sgvl-info-title {
+        right: inherit;
+        left: 0 !important;
+    }
+
+    .sgvl-info .sgvl-info-menu {
+        display: none !important;
+    }
+
+    .sgvl-info .sgvl-info-menu-drop {
+        display: block !important;
+    }
+
+    .sgvl-footer {
+        text-align: center !important;
+    }
+
+        .sgvl-footer > .sgvl-float-right {
+            display: none !important;
+        }
+
+    .sgvl-datatable tr td[hidden] {
+        visibility: hidden !important;
+    }
+
+    .sgvl-datatable thead {
+        display: none !important;
+    }
+
+
+    article.sgvl-article {
+        transition: all .3s ease-in-out;
+    }
+
+        article.sgvl-article.ativo {
+            flex: inherit !important;
+            width: calc(100% - 175px) !important;
+        }
+
+
+
+    .sgvl-main header.sgvl-top-header {
+            margin-top: -45px;
+        }
+
+    .sgvl-main article.segment {
+            width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+    .sgvl-navigation-left {
+        margin-left: -300px;
+        transition: margin-left .3s ease-in-out;
+    }
+
+        .sgvl-navigation-left.ativo {
+            margin-left: 0;
+        }
+
+    .sgvl-menu-certame .item.header {
+        font-size: inherit;
+        height: 46px;
+    }
+
+    .sgvl-menu-certame .button.sgvl-menu-certame-sidebar {
+        display: inherit;
+    }
+
+    .sgvl-main > .sgvl-container > .sgvl-navigation-right {
+        margin-right: -105px;
+        max-width: 157px;
+    }
+
+        .sgvl-main > .sgvl-container > .sgvl-navigation-right .item[data-responsive] {
+            display: inherit;
+            text-align: center;
+            width: 50px;
+        }
+
+            .sgvl-main > .sgvl-container > .sgvl-navigation-right .item[data-responsive] > a.button {
+                margin: 5px;
+            }
+
+                .sgvl-main > .sgvl-container > .sgvl-navigation-right .item[data-responsive] > a.button > i.icon {
+                    float: inherit;
+                }
+
+        .sgvl-main > .sgvl-container > .sgvl-navigation-right .item {
+            padding-left: 10px;
+        }
+
+
+
+    .sgvl-main > .sgvl-container > .sgvl-navigation-right .item[data-responsive].ativo {
+        width: 100%;
+    }
+}
